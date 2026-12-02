@@ -2616,15 +2616,36 @@ function iniciarMapa() {
     });
   }
 
-  function aplicarTemaAcudes(valor) {
+  
+function aplicarTemaAcudes(valor) {
     temas.acudes = valor;
     reconstruirSimbolosAcudes();
-    if (valor === 'capacidade') { layerAcudes.addLayer(simbolosAcudes); garantirCamadaLigada('acudes'); }
-    else layerAcudes.removeLayer(simbolosAcudes);
+
+    if (valor === 'capacidade') {
+        // Oculta os polígonos originais
+        if (geojsonAcudes) {
+            layerAcudes.removeLayer(geojsonAcudes);
+        }
+
+        // Exibe os símbolos proporcionais
+        layerAcudes.addLayer(simbolosAcudes);
+        garantirCamadaLigada('acudes');
+
+    } else {
+        // Remove os símbolos proporcionais
+        layerAcudes.removeLayer(simbolosAcudes);
+
+        // Restaura os polígonos originais
+        if (geojsonAcudes) {
+            layerAcudes.addLayer(geojsonAcudes);
+        }
+    }
+
     reordenarVetoriais();
     updateLegend();
     agendarHash();
-  }
+}
+
 
   // ---- poços: cor por órgão ou por vazão ----
   function normOrgao(v) {
