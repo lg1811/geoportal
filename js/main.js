@@ -3365,8 +3365,9 @@ function aplicarTemaAcudes(valor) {
     if (geojsonMunicipios && ligada(layerMunicipios)) desenharGrupo(ctx, geojsonMunicipios.getLayers(), v, esc, true, lim);
     if (geojsonRios && ligada(layerRios)) desenharGrupo(ctx, geojsonRios.getLayers(), v, esc, false, lim);
     if (geojsonAcudes && ligada(layerAcudes)) {
-      desenharGrupo(ctx, geojsonAcudes.getLayers(), v, esc, true, lim);
-      if (temas.acudes === 'capacidade') {
+if (temas.acudes !== 'capacidade') {
+    desenharGrupo(ctx, geojsonAcudes.getLayers(), v, esc, true, lim);
+}      if (temas.acudes === 'capacidade') {
         simbolosAcudes.getLayers().forEach(function (s) {
           const ll = s.getLatLng();
           if (!lim.contains(ll)) return;
