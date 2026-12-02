@@ -2156,7 +2156,23 @@ function iniciarMapa() {
     currentMunicipiosOpacity = v;
     if (geojsonMunicipios) geojsonMunicipios.setStyle({ fillOpacity: v });
   });
-  ligarOpacidade('rangeOpAcu', 'valOpAcu', function (v) { if (geojsonAcudes) geojsonAcudes.setStyle({ fillOpacity: v, opacity: v }); });
+  
+ligarOpacidade('rangeOpAcu', 'valOpAcu', function (v) {
+    if (geojsonAcudes) {
+        geojsonAcudes.setStyle({
+            fillOpacity: v,
+            opacity: v
+        });
+    }
+
+    simbolosAcudes.eachLayer(function (s) {
+        s.setStyle({
+            fillOpacity: v,
+            opacity: v
+        });
+    });
+});
+
   ligarOpacidade('rangeOpBac', 'valOpBac', function (v) { if (geojsonBacias) geojsonBacias.setStyle({ fillOpacity: v, opacity: v }); });
   ligarOpacidade('rangeOpPoc', 'valOpPoc', function (v) {
     opacidadePocos = v;
@@ -2605,7 +2621,10 @@ function iniciarMapa() {
       const cap = Number(props.Capacidade) || 0;
       if (cap <= 0) return;
       const s = L.circleMarker(featureCenter(l), {
-        pane: 'vetoresPane', renderer: rendererVetores, radius: raioAcude(cap, max), color: '#ffffff', weight: 1.5, fillColor: '#0ea5e9', fillOpacity: 0.7
+        pane: 'vetoresPane', renderer: rendererVetores, radius: raioAcude(cap, max), color: '#ffffff', weight: 1.5, fillColor: '#0ea5e9', 
+fillOpacity: Number(document.getElementById('rangeOpAcu').value),
+opacity: Number(document.getElementById('rangeOpAcu').value)
+
       });
       s.bindTooltip((props.Nome || 'Açude') + ' · ' + fmtNum(cap / 1e6, 1) + ' milhões de m³', { direction: 'top' });
       s.on('click', function () {
@@ -3374,8 +3393,18 @@ if (temas.acudes !== 'capacidade') {
           const q = paraPx(v, ll.lat, ll.lng);
           ctx.beginPath();
           ctx.arc(q.x, q.y, s.getRadius() * esc, 0, 2 * Math.PI);
-          ctx.globalAlpha = 0.7; ctx.fillStyle = s.options.fillColor; ctx.fill();
-          ctx.globalAlpha = 1; ctx.lineWidth = 1.5 * esc; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+
+ctx.globalAlpha = s.options.fillOpacity;
+ctx.fillStyle = s.options.fillColor;
+ctx.fill();
+
+ctx.globalAlpha = s.options.opacity;
+ctx.lineWidth = 1.5 * esc;
+ctx.strokeStyle = '#ffffff';
+ctx.stroke();
+
+ctx.globalAlpha = 1;
+
         });
       }
     }
