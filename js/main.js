@@ -3423,7 +3423,7 @@ ctx.globalAlpha = 1;
 
   // ---------- grade (UTM ou geográfica): moldura com marcas e coordenadas ----------
   function desenharGrade(ctx, rect, v, grade, modelo, pxmm) {
-    const utm = !grade.geografica;
+    const utm = false;
     const conv = utm
       ? function (x, y) { const p = dePx(v, x, y); const u = UTM.direto(p.lat, p.lng, modelo.zonaUtm); return { a: u.e, b: u.n }; }
       : function (x, y) { const p = dePx(v, x, y); return { a: p.lng, b: p.lat }; };
