@@ -3524,7 +3524,12 @@ ctx.globalAlpha = 1;
     const r = { x: it.x * pxmm, y: it.y * pxmm, w: it.w * pxmm, h: it.h * pxmm };
     let halign = it.halign, valign = it.valign;
     if (it.papel === 'titulo') { r.x = 0; r.w = ctx.canvas.width; halign = 4; }                       // título sempre centralizado na página
-    if (it.papel === 'fonte') { r.h = ctx.canvas.height - 1 * pxmm - r.y; valign = 64; }            // fonte encostada embaixo, abaixo das coordenadas
+
+if (it.papel === 'fonte') {
+    r.w = ctx.canvas.width - 2 * r.x;
+    r.h = ctx.canvas.height - 1 * pxmm - r.y;
+    valign = 64;
+}
     if (it.fundo) { ctx.fillStyle = it.fundo; ctx.fillRect(r.x, r.y, r.w, r.h); }
     if (it.quadro) { ctx.strokeStyle = it.corQuadro; ctx.lineWidth = it.espQuadro * pxmm; ctx.strokeRect(r.x, r.y, r.w, r.h); }
     ctx.font = fonteCss(it.estilo, pxmm);
